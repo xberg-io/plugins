@@ -1,22 +1,22 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 [discovery]
-exclude = ["/.ai-rulez/.generated-manifest.json", "/.mcp.json", "/mise-tasks/shared.toml", "/mise-tasks/.shared/**"]
+exclude = [
+  "/.ai-rulez/.generated-manifest.json",
+  "/.mcp.json",
+  "/mise-tasks/shared.toml",
+  "/mise-tasks/.shared/**",
+  "**/*.lock",
+]
 
 [hooks]
 stages = ["pre-commit"]
 
 [hooks.builtin]
-lint = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
-fmt = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
+lint = { enabled = true }
+fmt = { enabled = true }
 commit = { stages = ["commit-msg"] }
-file_safety = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
-
-[tools.shfmt]
-enabled = true
-
-[tools.shellcheck]
-enabled = true
+file_safety = { enabled = true }
 
 [tools.actionlint]
 enabled = true
@@ -48,9 +48,6 @@ ignore = [
 ]
 
 [engines.rumdl.lang.markdown.lint]
-disable = ["MD012", "MD013", "MD024", "MD033", "MD036", "MD041", "MD046", "MD051", "MD076"]
-
-[engines.rumdl.lang.markdown.format]
 disable = ["MD012", "MD013", "MD024", "MD033", "MD036", "MD041", "MD046", "MD051", "MD076"]
 
 [per_file_ignores]
