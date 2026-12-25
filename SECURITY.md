@@ -2,10 +2,10 @@
 
 ## Supported Versions
 
-| Version | Status |
-|---------|--------|
-| 0.1.x | Actively maintained |
-| 0.0.x | End of life |
+| Version | Status              |
+| ------- | ------------------- |
+| 0.1.x   | Actively maintained |
+| 0.0.x   | End of life         |
 
 ## Reporting Vulnerabilities
 

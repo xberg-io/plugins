@@ -17,11 +17,11 @@ npx -y ai-rulez@latest lock
 
 ## Tasks
 
-| Task | Does |
-|------|------|
-| `mise run test` | Unit tests for the marketplace scripts |
-| `mise run validate` | Check every marketplace file against the product repositories (needs network) |
-| `mise run governance:check` | Check that the generated AI governance files match their sources |
+| Task                        | Does                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `mise run test`             | Unit tests for the marketplace scripts                                        |
+| `mise run validate`         | Check every marketplace file against the product repositories (needs network) |
+| `mise run governance:check` | Check that the generated AI governance files match their sources              |
 
 - Move a pin: `python3 scripts/bump-ref.py <plugin> <tag>`, then `mise run validate`.
 - Add a plugin: add an entry to every file in `scripts/marketplace.py` `FORMATS` (same name, repository, path and ref), then validate.

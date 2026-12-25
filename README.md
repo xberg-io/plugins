@@ -9,15 +9,15 @@
 
 A thin aggregator. This repository holds no plugin content: each marketplace entry points at the `plugin/` directory of a product repository, pinned to that product's latest published release tag. Plugins are authored, versioned and released in the product repositories.
 
-| Plugin | Source | Pinned release |
-|--------|--------|----------------|
-| xberg | [`xberg-io/xberg`](https://github.com/xberg-io/xberg/tree/main/plugin) | see `.claude-plugin/marketplace.json` |
-| crawlberg | [`xberg-io/crawlberg`](https://github.com/xberg-io/crawlberg/tree/main/plugin) | |
-| html-to-markdown | [`xberg-io/html-to-markdown`](https://github.com/xberg-io/html-to-markdown/tree/main/plugin) | |
-| liter-llm | [`xberg-io/liter-llm`](https://github.com/xberg-io/liter-llm/tree/main/plugin) | |
-| tree-sitter-language-pack | [`xberg-io/tree-sitter-language-pack`](https://github.com/xberg-io/tree-sitter-language-pack/tree/main/plugin) | |
-| `poly` | [`Goldziher/poly`](https://github.com/Goldziher/poly/tree/main/plugin) | |
-| sceptre | [`xberg-io/sceptre`](https://github.com/xberg-io/sceptre/tree/main/plugin) | |
+| Plugin                    | Source                                                                                                         | Pinned release                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| xberg                     | [`xberg-io/xberg`](https://github.com/xberg-io/xberg/tree/main/plugin)                                         | see `.claude-plugin/marketplace.json` |
+| crawlberg                 | [`xberg-io/crawlberg`](https://github.com/xberg-io/crawlberg/tree/main/plugin)                                 |                                       |
+| html-to-markdown          | [`xberg-io/html-to-markdown`](https://github.com/xberg-io/html-to-markdown/tree/main/plugin)                   |                                       |
+| liter-llm                 | [`xberg-io/liter-llm`](https://github.com/xberg-io/liter-llm/tree/main/plugin)                                 |                                       |
+| tree-sitter-language-pack | [`xberg-io/tree-sitter-language-pack`](https://github.com/xberg-io/tree-sitter-language-pack/tree/main/plugin) |                                       |
+| `poly`                    | [`Goldziher/poly`](https://github.com/Goldziher/poly/tree/main/plugin)                                         |                                       |
+| sceptre                   | [`xberg-io/sceptre`](https://github.com/xberg-io/sceptre/tree/main/plugin)                                     |                                       |
 
 Each plugin bundles an MCP server launcher and skills; the tool's binary is installed on first use or via `brew install xberg-io/tap/<tool>`.
 
@@ -70,28 +70,28 @@ Refs are bumped with `python3 scripts/bump-ref.py <plugin> <tag>`, which rewrite
 
 ## Marketplace files
 
-| File | Harness | Source form |
-|------|---------|-------------|
-| `.claude-plugin/marketplace.json` | Claude Code | `git-subdir` |
-| `.agents/plugins/marketplace.json` | Codex | `git-subdir` |
-| `.github/plugin/marketplace.json` | GitHub Copilot | `github` with `path` (no `git-subdir` support) |
-| `.factory-plugin/marketplace.json` | Factory Droid | `git-subdir` |
+| File                               | Harness        | Source form                                    |
+| ---------------------------------- | -------------- | ---------------------------------------------- |
+| `.claude-plugin/marketplace.json`  | Claude Code    | `git-subdir`                                   |
+| `.agents/plugins/marketplace.json` | Codex          | `git-subdir`                                   |
+| `.github/plugin/marketplace.json`  | GitHub Copilot | `github` with `path` (no `git-subdir` support) |
+| `.factory-plugin/marketplace.json` | Factory Droid  | `git-subdir`                                   |
 
 CI (`validate.yaml`) runs `scripts/validate.py`: JSON and schema checks, identical plugin set and refs across files, every `ref` an existing tag, every `path` present at that tag with a matching `plugin.json` name. Run `python3 -m unittest discover -s tests` for the script tests.
 
 ## Submissions
 
-| Directory | Status |
-|-----------|--------|
+| Directory               | Status        |
+| ----------------------- | ------------- |
 | Claude plugin directory | not submitted |
-| MCP Registry | not submitted |
-| Codex | not submitted |
-| Cursor marketplace | not submitted |
-| GitHub awesome-copilot | not submitted |
-| Antigravity | not submitted |
-| Factory | not submitted |
-| OpenCode | not submitted |
-| Agent Skills | not submitted |
+| MCP Registry            | not submitted |
+| Codex                   | not submitted |
+| Cursor marketplace      | not submitted |
+| GitHub awesome-copilot  | not submitted |
+| Antigravity             | not submitted |
+| Factory                 | not submitted |
+| OpenCode                | not submitted |
+| Agent Skills            | not submitted |
 
 ## License
 
