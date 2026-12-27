@@ -67,7 +67,8 @@ jobs:
           git commit -F "$RUNNER_TEMP/commit-message"
           # ~keep The branch is owned by this workflow and rebuilt from main on every run.
           git push --force origin "HEAD:refs/heads/$BRANCH"
-          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "$PR_TITLE" --body-file report.md
           else
@@ -79,7 +80,8 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
           if [ -n "$number" ]; then
             gh pr close "$number" --delete-branch --comment "All pinned refs match the latest releases."
           fi
