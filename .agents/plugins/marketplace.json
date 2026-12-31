@@ -66,7 +66,7 @@
     },
     {
       "name": "tree-sitter-language-pack",
-      "description": "Parse and extract code intelligence from 371 programming languages with tree-sitter: structure, imports, symbols, and syntax-aware chunking.",
+      "description": "Parse and extract code intelligence from 587 programming languages with tree-sitter: structure, imports, symbols, and syntax-aware chunking.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/xberg-io/tree-sitter-language-pack.git",
